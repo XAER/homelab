@@ -8,4 +8,4 @@
 - Home Assistant, media stack, self-hosted Git
 
 Made with [homelab-diagram](https://github.com/Goblinmine/homelab-diagram).
-Open `homelab-public.homelab.json` in the editor to explore it.
+Open `homelab.json` in the editor to explore it.
