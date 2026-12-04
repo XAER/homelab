@@ -1,0 +1,1081 @@
+{
+  "schemaVersion": 3,
+  "meta": {
+    "title": "My Homelab",
+    "labels": [
+      "Self-hosted"
+    ]
+  },
+  "redaction": {
+    "domain": true,
+    "ssidNames": true,
+    "fields": true,
+    "publicIps": true
+  },
+  "vlans": [
+    {
+      "id": "lan",
+      "name": "LAN",
+      "color": "#58a6ff"
+    },
+    {
+      "id": "ts",
+      "tag": "tailnet",
+      "name": "Tailscale",
+      "color": "#39c5cf",
+      "overlay": true
+    }
+  ],
+  "nodes": [
+    {
+      "kind": "title",
+      "id": "n0",
+      "x": 40,
+      "y": 40
+    },
+    {
+      "kind": "vlanTable",
+      "id": "n1",
+      "x": 40,
+      "y": 150
+    },
+    {
+      "kind": "legend",
+      "id": "n2",
+      "x": 40,
+      "y": 340
+    },
+    {
+      "kind": "internet",
+      "id": "n3",
+      "x": 2050,
+      "y": 40,
+      "ports": [
+        {
+          "id": "wan"
+        }
+      ],
+      "note": "ISP"
+    },
+    {
+      "kind": "device",
+      "id": "n4",
+      "x": 1940,
+      "y": 260,
+      "role": "isp",
+      "name": "router",
+      "type": "ISP router",
+      "icons": [
+        "glyph-router"
+      ],
+      "model": "router del provider",
+      "vlan": "lan",
+      "showPortRow": true,
+      "ports": [
+        {
+          "id": "dsl",
+          "label": "WAN"
+        },
+        {
+          "id": "l1",
+          "label": "1",
+          "untagged": "lan"
+        },
+        {
+          "id": "l2",
+          "label": "2",
+          "untagged": "lan"
+        },
+        {
+          "id": "l3",
+          "label": "3",
+          "untagged": "lan"
+        },
+        {
+          "id": "l4",
+          "label": "4",
+          "untagged": "lan"
+        },
+        {
+          "id": "l5",
+          "label": "5",
+          "untagged": "lan"
+        }
+      ]
+    },
+    {
+      "kind": "device",
+      "id": "n5",
+      "x": 900,
+      "y": 460,
+      "role": "switch",
+      "name": "switch",
+      "type": "switch",
+      "icons": [
+        "glyph-switch"
+      ],
+      "vlan": "lan",
+      "showPortRow": true,
+      "ports": [
+        {
+          "id": "p1",
+          "label": "1",
+          "untagged": "lan"
+        },
+        {
+          "id": "p2",
+          "label": "2",
+          "untagged": "lan"
+        },
+        {
+          "id": "p3",
+          "label": "3",
+          "untagged": "lan"
+        },
+        {
+          "id": "p4",
+          "label": "4",
+          "untagged": "lan"
+        }
+      ]
+    },
+    {
+      "kind": "device",
+      "id": "n6",
+      "x": 600,
+      "y": 700,
+      "role": "workstation",
+      "name": "desktop",
+      "type": "PC",
+      "icons": [
+        "glyph-desktop"
+      ],
+      "model": "Ryzen 5 7600X · RX 7800 XT",
+      "os": "Windows + Omarchy",
+      "vlan": "lan",
+      "ports": [
+        {
+          "id": "eth0",
+          "untagged": "lan"
+        }
+      ],
+      "services": [
+        {
+          "icon": "glyph-app",
+          "name": "Sunshine",
+          "note": "game streaming"
+        }
+      ]
+    },
+    {
+      "kind": "device",
+      "id": "n7",
+      "x": 1080,
+      "y": 700,
+      "role": "workstation",
+      "name": "PS5 / laptop",
+      "type": "client",
+      "icons": [
+        "glyph-desktop"
+      ],
+      "vlan": "lan",
+      "ports": [
+        {
+          "id": "eth0",
+          "untagged": "lan"
+        }
+      ]
+    },
+    {
+      "kind": "device",
+      "id": "n8",
+      "x": 1460,
+      "y": 700,
+      "role": "other",
+      "name": "Powerline",
+      "type": "rete",
+      "icons": [
+        "glyph-antenna"
+      ],
+      "vlan": "lan",
+      "ports": [
+        {
+          "id": "in",
+          "untagged": "lan"
+        },
+        {
+          "id": "out",
+          "untagged": "lan"
+        }
+      ]
+    },
+    {
+      "kind": "device",
+      "id": "n9",
+      "x": 1460,
+      "y": 880,
+      "role": "other",
+      "name": "Apple TV",
+      "type": "media",
+      "icons": [
+        "glyph-app"
+      ],
+      "vlan": "lan",
+      "ports": [
+        {
+          "id": "eth0",
+          "untagged": "lan"
+        }
+      ]
+    },
+    {
+      "kind": "device",
+      "id": "n10",
+      "x": 2740,
+      "y": 460,
+      "role": "other",
+      "name": "Mac Mini",
+      "type": "AI inference",
+      "icons": [
+        "apple-light"
+      ],
+      "model": "Mac Mini M1 · 16 GB",
+      "os": "macOS",
+      "vlan": "lan",
+      "ports": [
+        {
+          "id": "eth0",
+          "untagged": "lan"
+        }
+      ],
+      "services": [
+        {
+          "icon": "ollama",
+          "name": "Ollama",
+          "note": "Metal"
+        }
+      ]
+    },
+    {
+      "kind": "device",
+      "id": "n11",
+      "x": 3180,
+      "y": 460,
+      "role": "other",
+      "name": "pi",
+      "type": "Raspberry Pi",
+      "icons": [
+        "raspberry-pi"
+      ],
+      "model": "Raspberry Pi 3",
+      "os": "Debian trixie",
+      "vlan": "lan",
+      "overlays": [
+        "ts"
+      ],
+      "services": [
+        {
+          "icon": "motioneye",
+          "name": "motionEye"
+        }
+      ]
+    },
+    {
+      "kind": "device",
+      "id": "n12",
+      "x": 3620,
+      "y": 460,
+      "role": "other",
+      "name": "Xiaomi S20+",
+      "type": "robot vacuum",
+      "icons": [
+        "glyph-app"
+      ],
+      "vlan": "lan"
+    },
+    {
+      "kind": "device",
+      "id": "n13",
+      "x": 600,
+      "y": 1120,
+      "role": "server",
+      "name": "node-b",
+      "type": "server",
+      "icons": [
+        "proxmox"
+      ],
+      "os": "Proxmox VE",
+      "vlan": "lan",
+      "ports": [
+        {
+          "id": "eth0",
+          "untagged": "lan"
+        }
+      ]
+    },
+    {
+      "kind": "zone",
+      "id": "n14",
+      "parent": "n13",
+      "name": "LXC 1",
+      "columns": 2
+    },
+    {
+      "kind": "group",
+      "id": "n15",
+      "parent": "n14",
+      "name": "Git e identità",
+      "column": 0
+    },
+    {
+      "kind": "item",
+      "id": "n16",
+      "parent": "n15",
+      "name": "Forgejo",
+      "type": "DOCKER",
+      "icons": [
+        "forgejo"
+      ]
+    },
+    {
+      "kind": "item",
+      "id": "n17",
+      "parent": "n15",
+      "name": "Forgejo DB",
+      "type": "DOCKER",
+      "icons": [
+        "postgresql"
+      ]
+    },
+    {
+      "kind": "item",
+      "id": "n18",
+      "parent": "n15",
+      "name": "Forgejo Runner",
+      "type": "DOCKER",
+      "icons": [
+        "forgejo"
+      ]
+    },
+    {
+      "kind": "item",
+      "id": "n19",
+      "parent": "n15",
+      "name": "Vaultwarden",
+      "type": "DOCKER",
+      "icons": [
+        "vaultwarden"
+      ]
+    },
+    {
+      "kind": "item",
+      "id": "n20",
+      "parent": "n15",
+      "name": "PocketID",
+      "type": "DOCKER",
+      "icons": [
+        "pocket-id"
+      ]
+    },
+    {
+      "kind": "group",
+      "id": "n21",
+      "parent": "n14",
+      "name": "Tool",
+      "column": 0
+    },
+    {
+      "kind": "item",
+      "id": "n22",
+      "parent": "n21",
+      "name": "WUD",
+      "type": "DOCKER",
+      "icons": [
+        "whats-up-docker"
+      ]
+    },
+    {
+      "kind": "item",
+      "id": "n23",
+      "parent": "n21",
+      "name": "Portainer Agent",
+      "type": "DOCKER",
+      "icons": [
+        "portainer"
+      ]
+    },
+    {
+      "kind": "item",
+      "id": "n24",
+      "parent": "n21",
+      "name": "Moonlight Web",
+      "type": "DOCKER",
+      "icons": [
+        "glyph-app"
+      ],
+      "note": "game streaming"
+    },
+    {
+      "kind": "group",
+      "id": "n25",
+      "parent": "n14",
+      "name": "Ebook",
+      "column": 1
+    },
+    {
+      "kind": "item",
+      "id": "n26",
+      "parent": "n25",
+      "name": "Shelfmark",
+      "type": "DOCKER",
+      "icons": [
+        "glyph-app"
+      ]
+    },
+    {
+      "kind": "item",
+      "id": "n27",
+      "parent": "n25",
+      "name": "Calibre-Web Auto",
+      "type": "DOCKER",
+      "icons": [
+        "calibre-web"
+      ]
+    },
+    {
+      "kind": "item",
+      "id": "n28",
+      "parent": "n25",
+      "name": "Kavita",
+      "type": "DOCKER",
+      "icons": [
+        "kavita"
+      ]
+    },
+    {
+      "kind": "group",
+      "id": "n29",
+      "parent": "n14",
+      "name": "Progetti",
+      "column": 1
+    },
+    {
+      "kind": "item",
+      "id": "n30",
+      "parent": "n29",
+      "name": "App personali",
+      "type": "DOCKER",
+      "icons": [
+        "glyph-app"
+      ],
+      "note": "6 container"
+    },
+    {
+      "kind": "zone",
+      "id": "n31",
+      "parent": "n13",
+      "name": "LXC 2 e VM",
+      "columns": 1
+    },
+    {
+      "kind": "group",
+      "id": "n32",
+      "parent": "n31",
+      "name": "VM Home Assistant",
+      "column": 0
+    },
+    {
+      "kind": "item",
+      "id": "n33",
+      "parent": "n32",
+      "name": "Home Assistant",
+      "type": "VM",
+      "icons": [
+        "home-assistant-alt"
+      ]
+    },
+    {
+      "kind": "group",
+      "id": "n34",
+      "parent": "n31",
+      "name": "LXC 2",
+      "column": 0
+    },
+    {
+      "kind": "item",
+      "id": "n35",
+      "parent": "n34",
+      "name": "Supabase",
+      "type": "DOCKER",
+      "icons": [
+        "supabase"
+      ]
+    },
+    {
+      "kind": "item",
+      "id": "n36",
+      "parent": "n34",
+      "name": "cloudflared",
+      "type": "DOCKER",
+      "icons": [
+        "cloudflare"
+      ],
+      "note": "Cloudflare Tunnel"
+    },
+    {
+      "kind": "device",
+      "id": "n37",
+      "x": 1760,
+      "y": 1120,
+      "role": "server",
+      "name": "node-a",
+      "type": "server",
+      "icons": [
+        "proxmox"
+      ],
+      "os": "Proxmox VE",
+      "vlan": "lan",
+      "ports": [
+        {
+          "id": "eth0",
+          "untagged": "lan"
+        }
+      ]
+    },
+    {
+      "kind": "zone",
+      "id": "n38",
+      "parent": "n37",
+      "name": "VM 1",
+      "columns": 2
+    },
+    {
+      "kind": "group",
+      "id": "n39",
+      "parent": "n38",
+      "name": "Host",
+      "column": 0
+    },
+    {
+      "kind": "item",
+      "id": "n40",
+      "parent": "n39",
+      "name": "debian",
+      "type": "VM",
+      "icons": [
+        "debian-linux"
+      ],
+      "overlays": [
+        "ts"
+      ]
+    },
+    {
+      "kind": "group",
+      "id": "n41",
+      "parent": "n38",
+      "name": "Rete e gestione",
+      "column": 0
+    },
+    {
+      "kind": "item",
+      "id": "n42",
+      "parent": "n41",
+      "name": "Caddy",
+      "type": "DOCKER",
+      "icons": [
+        "caddy"
+      ]
+    },
+    {
+      "kind": "item",
+      "id": "n43",
+      "parent": "n41",
+      "name": "AdGuard Home",
+      "type": "DOCKER",
+      "icons": [
+        "adguard-home"
+      ]
+    },
+    {
+      "kind": "item",
+      "id": "n44",
+      "parent": "n41",
+      "name": "Portainer",
+      "type": "DOCKER",
+      "icons": [
+        "portainer"
+      ]
+    },
+    {
+      "kind": "item",
+      "id": "n45",
+      "parent": "n41",
+      "name": "Uptime Kuma",
+      "type": "DOCKER",
+      "icons": [
+        "uptime-kuma"
+      ]
+    },
+    {
+      "kind": "item",
+      "id": "n46",
+      "parent": "n41",
+      "name": "Homarr",
+      "type": "DOCKER",
+      "icons": [
+        "homarr"
+      ]
+    },
+    {
+      "kind": "item",
+      "id": "n47",
+      "parent": "n41",
+      "name": "IT Tools",
+      "type": "DOCKER",
+      "icons": [
+        "it-tools"
+      ]
+    },
+    {
+      "kind": "group",
+      "id": "n48",
+      "parent": "n38",
+      "name": "Media",
+      "column": 1
+    },
+    {
+      "kind": "item",
+      "id": "n49",
+      "parent": "n48",
+      "name": "Seerr",
+      "type": "DOCKER",
+      "icons": [
+        "seerr"
+      ]
+    },
+    {
+      "kind": "item",
+      "id": "n50",
+      "parent": "n48",
+      "name": "Radarr",
+      "type": "DOCKER",
+      "icons": [
+        "radarr"
+      ]
+    },
+    {
+      "kind": "item",
+      "id": "n51",
+      "parent": "n48",
+      "name": "Sonarr",
+      "type": "DOCKER",
+      "icons": [
+        "sonarr"
+      ]
+    },
+    {
+      "kind": "item",
+      "id": "n52",
+      "parent": "n48",
+      "name": "Prowlarr",
+      "type": "DOCKER",
+      "icons": [
+        "prowlarr"
+      ]
+    },
+    {
+      "kind": "item",
+      "id": "n53",
+      "parent": "n48",
+      "name": "qBittorrent",
+      "type": "DOCKER",
+      "icons": [
+        "qbittorrent"
+      ]
+    },
+    {
+      "kind": "item",
+      "id": "n54",
+      "parent": "n48",
+      "name": "FlareSolverr",
+      "type": "DOCKER",
+      "icons": [
+        "flaresolverr"
+      ]
+    },
+    {
+      "kind": "group",
+      "id": "n55",
+      "parent": "n38",
+      "name": "Progetti",
+      "column": 1
+    },
+    {
+      "kind": "item",
+      "id": "n56",
+      "parent": "n55",
+      "name": "App personali",
+      "type": "DOCKER",
+      "icons": [
+        "glyph-app"
+      ],
+      "note": "2 container"
+    },
+    {
+      "kind": "zone",
+      "id": "n57",
+      "parent": "n37",
+      "name": "VM 2",
+      "columns": 1
+    },
+    {
+      "kind": "group",
+      "id": "n58",
+      "parent": "n57",
+      "name": "Pterodactyl",
+      "column": 0
+    },
+    {
+      "kind": "item",
+      "id": "n59",
+      "parent": "n58",
+      "name": "Panel",
+      "type": "DOCKER",
+      "icons": [
+        "pterodactyl"
+      ]
+    },
+    {
+      "kind": "item",
+      "id": "n60",
+      "parent": "n58",
+      "name": "MariaDB",
+      "type": "DOCKER",
+      "icons": [
+        "mariadb"
+      ]
+    },
+    {
+      "kind": "item",
+      "id": "n61",
+      "parent": "n58",
+      "name": "Redis",
+      "type": "DOCKER",
+      "icons": [
+        "redis"
+      ]
+    },
+    {
+      "kind": "item",
+      "id": "n62",
+      "parent": "n58",
+      "name": "Minecraft",
+      "type": "DOCKER",
+      "icons": [
+        "minecraft"
+      ]
+    },
+    {
+      "kind": "device",
+      "id": "n63",
+      "x": 2900,
+      "y": 1120,
+      "role": "nas",
+      "name": "nas",
+      "type": "NAS",
+      "icons": [
+        "synology"
+      ],
+      "model": "Synology DS1522+",
+      "vlan": "lan",
+      "ports": [
+        {
+          "id": "eth0",
+          "untagged": "lan"
+        }
+      ],
+      "hardware": [
+        {
+          "icon": "glyph-hdd",
+          "label": "HDD",
+          "value": "5× IronWolf 8 TB"
+        }
+      ]
+    },
+    {
+      "kind": "zone",
+      "id": "n64",
+      "parent": "n63",
+      "name": "Container e app",
+      "columns": 1
+    },
+    {
+      "kind": "item",
+      "id": "n65",
+      "parent": "n64",
+      "name": "Immich",
+      "type": "DOCKER",
+      "icons": [
+        "immich"
+      ]
+    },
+    {
+      "kind": "item",
+      "id": "n66",
+      "parent": "n64",
+      "name": "Jellyfin",
+      "type": "DOCKER",
+      "icons": [
+        "jellyfin"
+      ]
+    },
+    {
+      "kind": "item",
+      "id": "n67",
+      "parent": "n64",
+      "name": "Syncthing",
+      "type": "DOCKER",
+      "icons": [
+        "syncthing"
+      ]
+    },
+    {
+      "kind": "item",
+      "id": "n68",
+      "parent": "n64",
+      "name": "Speedtest Tracker",
+      "type": "DOCKER",
+      "icons": [
+        "glyph-app"
+      ]
+    },
+    {
+      "kind": "item",
+      "id": "n69",
+      "parent": "n64",
+      "name": "Plex",
+      "type": "APP",
+      "icons": [
+        "plex-alt-light"
+      ]
+    },
+    {
+      "kind": "zone",
+      "id": "n70",
+      "parent": "n63",
+      "name": "Storage",
+      "columns": 1
+    },
+    {
+      "kind": "item",
+      "id": "n71",
+      "parent": "n70",
+      "name": "volume1",
+      "type": "POOL",
+      "icons": [
+        "glyph-pool"
+      ],
+      "rows": [
+        {
+          "name": "Media",
+          "note": "NFS"
+        },
+        {
+          "name": "Backups",
+          "note": "NFS"
+        },
+        {
+          "name": "docker",
+          "note": "NFS"
+        }
+      ]
+    }
+  ],
+  "links": [
+    {
+      "id": "l0",
+      "kind": "tunnel",
+      "a": {
+        "node": "n3",
+        "port": "wan"
+      },
+      "b": {
+        "node": "n4",
+        "port": "dsl"
+      }
+    },
+    {
+      "id": "l1",
+      "kind": "cable",
+      "a": {
+        "node": "n4",
+        "port": "l1"
+      },
+      "b": {
+        "node": "n5",
+        "port": "p1"
+      }
+    },
+    {
+      "id": "l2",
+      "kind": "cable",
+      "a": {
+        "node": "n5",
+        "port": "p2"
+      },
+      "b": {
+        "node": "n6",
+        "port": "eth0"
+      }
+    },
+    {
+      "id": "l3",
+      "kind": "cable",
+      "a": {
+        "node": "n5",
+        "port": "p3"
+      },
+      "b": {
+        "node": "n7",
+        "port": "eth0"
+      }
+    },
+    {
+      "id": "l4",
+      "kind": "cable",
+      "a": {
+        "node": "n5",
+        "port": "p4"
+      },
+      "b": {
+        "node": "n8",
+        "port": "in"
+      }
+    },
+    {
+      "id": "l5",
+      "kind": "cable",
+      "a": {
+        "node": "n8",
+        "port": "out"
+      },
+      "b": {
+        "node": "n9",
+        "port": "eth0"
+      }
+    },
+    {
+      "id": "l6",
+      "kind": "cable",
+      "a": {
+        "node": "n4",
+        "port": "l2"
+      },
+      "b": {
+        "node": "n13",
+        "port": "eth0"
+      }
+    },
+    {
+      "id": "l7",
+      "kind": "cable",
+      "a": {
+        "node": "n4",
+        "port": "l3"
+      },
+      "b": {
+        "node": "n37",
+        "port": "eth0"
+      }
+    },
+    {
+      "id": "l8",
+      "kind": "cable",
+      "a": {
+        "node": "n4",
+        "port": "l4"
+      },
+      "b": {
+        "node": "n63",
+        "port": "eth0"
+      }
+    },
+    {
+      "id": "l9",
+      "kind": "cable",
+      "a": {
+        "node": "n4",
+        "port": "l5"
+      },
+      "b": {
+        "node": "n10",
+        "port": "eth0"
+      }
+    },
+    {
+      "id": "l10",
+      "kind": "wireless",
+      "a": {
+        "node": "n4"
+      },
+      "b": {
+        "node": "n11"
+      },
+      "vlan": "lan"
+    },
+    {
+      "id": "l11",
+      "kind": "wireless",
+      "a": {
+        "node": "n4"
+      },
+      "b": {
+        "node": "n12"
+      },
+      "vlan": "lan"
+    },
+    {
+      "id": "l12",
+      "kind": "flow",
+      "a": {
+        "node": "n3"
+      },
+      "b": {
+        "node": "n62"
+      },
+      "label": "Minecraft"
+    },
+    {
+      "id": "l13",
+      "kind": "flow",
+      "a": {
+        "node": "n3"
+      },
+      "b": {
+        "node": "n36"
+      },
+      "label": "Cloudflare Tunnel"
+    },
+    {
+      "id": "l14",
+      "kind": "flow",
+      "a": {
+        "node": "n36"
+      },
+      "b": {
+        "node": "n35"
+      }
+    },
+    {
+      "id": "l15",
+      "kind": "flow",
+      "a": {
+        "node": "n62"
+      },
+      "b": {
+        "node": "n71"
+      },
+      "label": "backup notturno"
+    }
+  ]
+}
